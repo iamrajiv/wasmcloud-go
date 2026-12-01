@@ -64,6 +64,7 @@ wash dev
 | [http-keyvalue-crud](./examples/components/http-keyvalue-crud) | HTTP CRUD over host-served `wasi:keyvalue` | |
 | [http-otel](./examples/components/http-otel) | OpenTelemetry tracing via the host's `wasi:otel` plugin | |
 | [http-p3-streaming](./examples/components/http-p3-streaming) | Async WASI P3: streaming echo + concurrent outbound fan-out | ✅ |
+| [http-blobstore](./examples/components/http-blobstore) | An HTTP file store over host-served `wasmcloud:blobstore`: streamed uploads, downloads, and Range reads | ✅ |
 | [nats-request-reply](./examples/components/nats-request-reply) | Core NATS request-reply: a responder plus an HTTP gateway that calls it | ✅ |
 | [nats-jetstream-orders](./examples/components/nats-jetstream-orders) | JetStream delivery into KV, with ack/nak and compare-and-swap | ✅ |
 | [nats-kv-watch](./examples/components/nats-kv-watch) | Watching a JetStream KV bucket and rebuilding derived state | ✅ |
@@ -72,8 +73,9 @@ wash dev
 
 The unmarked examples build as sync WASI P2 components with stock Go. The
 marked ones target the async P3 world: `http-p3-streaming` asks for it
-directly, and the `nats-*` examples inherit it because every function on
-`wasmcloud:nats@0.1.4` is async. componentize-go selects a patched Go
+directly, and `http-blobstore` and the `nats-*` examples inherit it because
+every function on `wasmcloud:blobstore@0.1.0` and `wasmcloud:nats@0.1.4` is
+async. componentize-go selects a patched Go
 toolchain for those automatically — see
 [http-p3-streaming](./examples/components/http-p3-streaming#toolchain-note).
 

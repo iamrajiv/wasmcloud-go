@@ -96,6 +96,15 @@ jobs:
             test-command: curl -sf -X POST 127.0.0.1:8000/crud/ci -d '{"a":"b"}' && curl -sf 127.0.0.1:8000/crud/ci && curl -sf -X DELETE 127.0.0.1:8000/crud/ci
           - folder: http-p3-streaming
             test-command: test "$(curl -sf -X POST --data-binary 'echo' 127.0.0.1:8000/echo)" = "echo"
+          # wash dev binds an in-memory blobstore by default, so this needs no
+          # setup. The PUT comes first and replaces the object, so a retried
+          # attempt starts from the same state.
+          - folder: http-blobstore
+            test-command: >-
+              curl -sf -X PUT --data-binary 'hello, blobstore' 127.0.0.1:8000/files/ci.txt &&
+              test "$(curl -sf 127.0.0.1:8000/files/ci.txt)" = "hello, blobstore" &&
+              test "$(curl -sf -H 'Range: bytes=7-' 127.0.0.1:8000/files/ci.txt)" = "blobstore" &&
+              curl -sf -X DELETE 127.0.0.1:8000/files/ci.txt
           # Build-only: released wash does not serve wasi:otel yet; drop
           # skip-dev-test once a wash release ships the wasi_otel plugin.
           - folder: http-otel

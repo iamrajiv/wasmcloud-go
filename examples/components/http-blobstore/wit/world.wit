@@ -1,0 +1,10 @@
+package wasmcloud:examples@0.1.0;
+
+// Extra interfaces this component needs beyond the SDK's wasip3 world.
+// The component is built with both worlds merged: the SDK world provides
+// wasi:http, this world adds the host-served blobstore.
+world http-blobstore {
+  import wasmcloud:blobstore/types@0.1.0;
+  import wasmcloud:blobstore/container@0.1.0;
+  import wasmcloud:blobstore/blobstore@0.1.0;
+}

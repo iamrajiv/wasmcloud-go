@@ -55,6 +55,7 @@ updates:
       - "/component"
       - "/plugin"
       - "/templates/http-hello-world"
+      - "/examples/components/http-blobstore"
       - "/examples/components/http-client"
       - "/examples/components/http-keyvalue-crud"
       - "/examples/components/http-otel"

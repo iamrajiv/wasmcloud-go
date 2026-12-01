@@ -185,7 +185,8 @@ since [capabilities.wit](component/wit/capabilities.wit) is not a build target.
   Keep `Value` out of logs and error messages.
 - **The examples don't authenticate requests.**
   Every HTTP route answers anyone who can reach it.
-  `http-keyvalue-crud` lets any caller read, write and delete keys.
+  `http-keyvalue-crud` lets any caller read, write and delete keys,
+  and `http-blobstore` lets any caller read, replace and delete objects.
 - **The template ships a `go.mod` without a `go.sum`.**
   `wash new` runs `go mod tidy`,
   which resolves the versions in `go.mod` and checks them against the checksum database.

@@ -173,6 +173,8 @@ The plugin's own capability interface is in its own WIT.
   [http-hello-world](templates/http-hello-world/) answers every path with a greeting.
 - **Outgoing HTTP**: `http-client` and `http-p3-streaming` make outgoing requests.
 - **Key-value**: `http-keyvalue-crud` imports `wasi:keyvalue/store@0.2.0-draft`.
+- **Blobstore**: `http-blobstore` imports `wasmcloud:blobstore@0.1.0`
+  through the SDK's `blobstore` package.
 - **Tracing**: `http-otel` imports `wasi:otel@0.2.0-rc.2`.
 - **NATS**: the `nats-*` examples import `wasmcloud:nats@0.1.4`
   through the host's NATS plugin, and some export its handlers.
